@@ -1,0 +1,194 @@
+{
+  "id": "exhaust_lite",
+  "title": "发动机配置 Lite",
+  "description": "Text-only exhaust flap control for BMW iDrive 7 (MGU): open, close, return control to the car (OEM), or follow the driving mode. Native HMI menu, no GPU renderer, starts with the head unit.",
+  "texts": {
+    "en": {
+      "title": "Engine Config Lite",
+      "description": "Text-only exhaust flap control for BMW iDrive 7 (MGU): open, close, return control to the car (OEM), or follow the driving mode. Native HMI menu, no GPU renderer, starts with the head unit."
+    },
+    "zh-CN": {
+      "title": "发动机配置 Lite",
+      "description": "适用于宝马 iDrive 7（MGU）的纯文字排气阀门控制：打开、关闭、原厂控制或跟随驾驶模式。使用原厂 HMI 原生菜单，不安装 GPU 渲染器，随车机自动启动。"
+    }
+  },
+  "version": "1.0.0",
+  "vendor": "custom",
+  "loggingId": "OAA6",
+  "iconGlyph": "engine",
+  "mguHmi": ["ID7"],
+  "autostart": true,
+  "signals": {
+    "com.harman.infotainment.systemfunctions.tasu.tasu.InternalTasu": {
+      "_instances": "SystemFunctionsInternalTasuInst1",
+      "_methods": [
+        "sendTasuRequest"
+      ],
+      "_broadcasts": [
+        "sendTasuResponse"
+      ]
+    },
+    "de.bmw.infotainment.vehicle.CDS": {
+      "statusEngineSpeed2": "rs"
+    },
+    "de.bmw.infrastructure.VehicleCondition": {
+      "VehicleCondition": "s",
+      "vehicleConditionNoCrc": "s"
+    },
+    "de.bmw.infotainment.drivingexcitement.FES": {
+      "statusFESVehicleDynamicSwitchHMI": "rs"
+    }
+  },
+  "screens": [
+    {
+      "name": "MAIN",
+      "kind": "menu",
+      "title": "排气阀门",
+      "settings": true,
+      "items": [
+        [
+          "text",
+          "VALVE_STATUS",
+          "当前选择：原厂控制　｜　阀门：未读回"
+        ],
+        [
+          "text",
+          "VALVE_NOTE",
+          "实车控制未启用（仅模拟，不操作真实阀门）"
+        ],
+        [
+          "button",
+          "BTN_OPEN",
+          "打开阀门"
+        ],
+        [
+          "button",
+          "BTN_CLOSE",
+          "关闭阀门"
+        ],
+        [
+          "button",
+          "BTN_OEM",
+          "原厂控制"
+        ],
+        [
+          "button",
+          "BTN_DRIVE",
+          "模式控制"
+        ]
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "arm",
+      "label": "实车控制",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "off",
+          "关闭（仅模拟，安全）"
+        ],
+        [
+          "on",
+          "开启（实际控制排气阀门）"
+        ]
+      ]
+    },
+    {
+      "key": "hold",
+      "label": "保持打开/关闭",
+      "type": "choice",
+      "default": "on",
+      "options": [
+        [
+          "on",
+          "每 15 秒重发（默认）"
+        ],
+        [
+          "fast",
+          "每 5 秒重发"
+        ],
+        [
+          "off",
+          "不保持（约 20 秒后交回原车）"
+        ]
+      ]
+    },
+    {
+      "key": "closeLimit",
+      "label": "关闭阀门：超过此转速交回原厂",
+      "type": "choice",
+      "default": "4000",
+      "options": [
+        [
+          "2500",
+          "2,500 rpm"
+        ],
+        [
+          "3000",
+          "3,000 rpm"
+        ],
+        [
+          "3500",
+          "3,500 rpm"
+        ],
+        [
+          "4000",
+          "4,000 rpm（默认）"
+        ],
+        [
+          "4500",
+          "4,500 rpm"
+        ],
+        [
+          "5000",
+          "5,000 rpm"
+        ],
+        [
+          "5500",
+          "5,500 rpm"
+        ],
+        [
+          "off",
+          "从不（不推荐）"
+        ]
+      ]
+    },
+    {
+      "key": "driveLink",
+      "label": "模式控制",
+      "type": "choice",
+      "default": "off",
+      "hidden": true,
+      "options": [
+        [
+          "off",
+          "关闭"
+        ],
+        [
+          "on",
+          "开启"
+        ]
+      ]
+    },
+    {
+      "key": "demo",
+      "label": "演示数据",
+      "type": "choice",
+      "default": "off",
+      "hidden": true,
+      "options": [
+        [
+          "off",
+          "关闭"
+        ],
+        [
+          "on",
+          "开启"
+        ]
+      ]
+    }
+  ]
+}
